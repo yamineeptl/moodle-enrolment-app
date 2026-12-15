@@ -1,0 +1,20 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/../src/autoload.php';
+
+use EnrolmentSync\Cli\Cli;
+use EnrolmentSync\Config;
+
+set_error_handler(static function (int $no, string $str, string $file, int $line): bool {
+    throw new ErrorException($str, 0, $no, $file, $line);
+});
+
+try {
+    exit((new Cli(Config::fromEnv()))->run(array_slice($argv, 1)));
+} catch (Throwable $e) {
+    fwrite(STDERR, 'Unexpected error: ' . $e->getMessage() . "\n");
+    exit(1);
+}
