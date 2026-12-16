@@ -1,0 +1,6 @@
+/storage/*
+!/storage/.gitkeep
+/web/node_modules
+/web/dist
+.env
+*.log
