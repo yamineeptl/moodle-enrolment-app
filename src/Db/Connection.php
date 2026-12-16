@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace EnrolmentSync\Db;
 
 use EnrolmentSync\Config;
-use EnrolmentSync\Domain\ImportEx   ception;
+use EnrolmentSync\Domain\ImportException;
 
 final class Connection
 {
