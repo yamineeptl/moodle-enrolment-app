@@ -1,0 +1,11 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/../src/autoload.php';
+
+// stdout carries the protocol; anything else must go to stderr.
+ini_set('display_errors', 'stderr');
+
+(new EnrolmentSync\Mcp\McpServer(EnrolmentSync\Config::fromEnv()))->serve();
