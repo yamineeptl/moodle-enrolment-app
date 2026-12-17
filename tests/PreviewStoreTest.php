@@ -65,7 +65,7 @@ final class PreviewStoreTest extends DbTestCase
         $h = fopen('php://memory', 'w+');
         $this->store->streamRejects($token, $h);
         rewind($h);
-        $lines = array_map('str_getcsv', array_filter(explode("\n", (string) stream_get_contents($h))));
+        $lines = array_map(static fn (string $l): array => str_getcsv($l, ',', '"', ''), array_filter(explode("\n", (string) stream_get_contents($h))));
         $this->assertSame(['line', 'action', 'reason', 'message', 'email'], array_slice($lines[0], 0, 5));
         $this->assertSame(['2', '3', '4'], array_map(static fn (array $l): string => $l[0], array_slice($lines, 1)));
         $this->assertSame('bad', $lines[1][4], 'original, un-normalised value is kept so it can be fixed');
